@@ -98,10 +98,27 @@
       cursor: pointer;
     }
 
-    .hint-msg {
+    .hint-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
       color: var(--muted);
-      font-size: 0.95rem;
-      margin-top: 12px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .hint-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(200, 162, 106, 0.14);
+      color: var(--ink);
+      font-size: 0.98rem;
     }
 
     .error-msg {
@@ -247,7 +264,8 @@
       <p>أدخل الرمز لفتح الصفحة</p>
       <input class="lock-input" id="passInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" />
       <button class="btn" id="unlockBtn" type="button">دخول</button>
-      <p class="hint-msg" id="hintMsg">تلميح: رقم من 4 خانات يبدأ بـ 20…</p>
+      <button class="hint-btn" id="hintBtn" type="button">تلميح</button>
+      <div class="hint-box" id="hintBox">سنة مميزة تبدأ بـ 20</div>
       <div class="error-msg" id="errorMsg"></div>
     </div>
   </div>
@@ -289,6 +307,8 @@
     const audioBar = document.getElementById("audioBar");
     const passInput = document.getElementById("passInput");
     const unlockBtn = document.getElementById("unlockBtn");
+    const hintBtn = document.getElementById("hintBtn");
+    const hintBox = document.getElementById("hintBox");
     const errorMsg = document.getElementById("errorMsg");
     const audio = document.getElementById("bgMusic");
     const toggleAudioBtn = document.getElementById("toggleAudioBtn");
@@ -325,6 +345,11 @@
       }
     }
 
+    hintBtn.addEventListener("click", () => {
+      const isOpen = hintBox.style.display === "block";
+      hintBox.style.display = isOpen ? "none" : "block";
+    });
+
     unlockBtn.addEventListener("click", checkPass);
     passInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") checkPass();
@@ -359,4 +384,3 @@
   </script>
 </body>
 </html>
-. 
